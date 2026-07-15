@@ -1,0 +1,23 @@
+name: voice_over
+
+effects:
+
+  high_pass:
+    enabled: true
+    cutoff_hz: 90
+
+  noise_reduction:
+    enabled: true
+
+  mouth_clicks:
+    enabled: false
+
+  compressor:
+    enabled: true
+    threshold_db: -24
+    ratio: 4
+    makeup_db: 3
+
+  loudness:
+    enabled: true
+    target_lufs: -14

@@ -1,0 +1,23 @@
+name: podcast
+
+effects:
+
+  high_pass:
+    enabled: true
+    cutoff_hz: 80
+
+  noise_reduction:
+    enabled: true
+
+  mouth_clicks:
+    enabled: false
+
+  compressor:
+    enabled: true
+    threshold_db: -18
+    ratio: 2.5
+    makeup_db: 2
+
+  loudness:
+    enabled: true
+    target_lufs: -16

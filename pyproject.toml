@@ -3,7 +3,7 @@ name = "audiocleaner"
 version = "0.1.0"
 description = "Offline audio cleaning pipeline for voice recordings"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
     { name = "Ton Nom" }
@@ -14,10 +14,13 @@ dependencies = [
     "rich>=14.0.0",
     "pydantic>=2.11.0",
     "pyyaml>=6.0",
-    "numpy>=2.5.1",
-    "soundfile>=0.14.0",
-    "pyloudnorm>=0.2.0",
-    "scipy>=1.18.0",
+    "numpy>=1.24,<2.0",
+    "scipy>=1.10,<1.14",
+    "soundfile>=0.12",
+    "pyloudnorm>=0.1",
+    "deepfilternet>=0.5",
+    "torch==2.2.2",
+    "torchaudio==2.2.2",
 ]
 
 [project.scripts]

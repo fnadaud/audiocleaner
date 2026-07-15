@@ -1,5 +1,5 @@
-from .base import MouthClickRemovalEffect
+from .base import BasicMouthClicks
 
 __all__ = [
-    "MouthClickRemovalEffect",
+    "BasicMouthClicks",
 ]

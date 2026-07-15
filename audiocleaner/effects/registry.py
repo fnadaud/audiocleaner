@@ -50,6 +50,7 @@ def discover_effects() -> None:
 
 def create_effect(
     name: str,
+    params: dict | None = None,
 ) -> AudioEffect:
 
     discover_effects()
@@ -59,4 +60,6 @@ def create_effect(
             f"Unknown effect: {name}"
         )
 
-    return _EFFECTS[name]()
+    params = params or {}
+
+    return _EFFECTS[name](**params)

@@ -1,12 +1,12 @@
 from audiocleaner.audio import AudioBuffer
 from audiocleaner.effects.mouth_clicks.base import (
-    MouthClickRemovalEffect,
+    BasicMouthClicks,
 )
 from audiocleaner.effects.registry import register_effect
 
 
 @register_effect("mouth_clicks_noop")
-class NoOpMouthClicks(MouthClickRemovalEffect):
+class NoOpMouthClicks(BasicMouthClicks):
     """
     Does nothing.
     Used as a baseline.

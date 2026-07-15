@@ -4,15 +4,20 @@ effects:
 
   high_pass:
     enabled: true
+    cutoff_hz: 80
+
+  noise_reduction:
+    enabled: true
+
+  mouth_clicks:
+    enabled: false
+
+  compressor:
+    enabled: true
+    threshold_db: -20
+    ratio: 2.5
+    makeup_db: 2
 
   loudness:
     enabled: true
-
-  mouth_clicks_noop:
-    enabled: true
-
-  noise_reduction:
-    enabled: false
-
-  ambience:
-    enabled: false
+    target_lufs: -18

@@ -4,6 +4,8 @@ from pathlib import Path
 from audiocleaner.config import load_profile
 from audiocleaner.io import load_audio, save_audio
 from audiocleaner.pipeline_factory import build_pipeline
+from audiocleaner.profiles import list_profiles
+from audiocleaner.logging_config import setup_logging
 
 app = typer.Typer(
     name="audiocleaner",
@@ -14,11 +16,21 @@ app = typer.Typer(
 @app.command()
 def clean(
     file: Path,
-    profile: Path = Path("profiles/child_story.yaml"),
+    profile: Path = typer.Option(
+        Path("profiles/child_story.yaml"),
+        "--profile",
+        "-p",
+    ),
 ):
     """
     Clean an audio file.
     """
+    setup_logging()
+
+    if not profile.exists():
+        raise typer.BadParameter(
+            f"Profile not found: {profile}"
+        )
 
     config = load_profile(profile)
 
@@ -51,3 +63,9 @@ def version():
 
 if __name__ == "__main__":
     app()
+
+@app.command()
+def profiles():
+
+    for profile in list_profiles():
+        typer.echo(profile)
