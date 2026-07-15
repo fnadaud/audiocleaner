@@ -1,5 +1,8 @@
 from audiocleaner.config import ProfileConfig
-from audiocleaner.effects.mastering import LoudnessEffect
+from audiocleaner.effects.mastering import (
+    HighPassFilterEffect,
+    LoudnessEffect,
+)
 from audiocleaner.pipeline import Pipeline
 
 
@@ -15,6 +18,10 @@ def build_pipeline(
             continue
 
         if name == "mastering":
+            effects.append(
+                HighPassFilterEffect()
+            )
+
             effects.append(
                 LoudnessEffect()
             )
