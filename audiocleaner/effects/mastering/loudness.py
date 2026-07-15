@@ -1,0 +1,40 @@
+import pyloudnorm as pyln
+
+from audiocleaner.audio import AudioBuffer
+from audiocleaner.effects.base import AudioEffect
+
+
+class LoudnessEffect(AudioEffect):
+    """
+    Normalize audio loudness using EBU R128.
+    """
+
+    def __init__(
+        self,
+        target_lufs: float = -18.0,
+    ):
+        self.target_lufs = target_lufs
+
+    def apply(
+        self,
+        audio: AudioBuffer,
+    ) -> AudioBuffer:
+
+        meter = pyln.Meter(
+            audio.sample_rate
+        )
+
+        loudness = meter.integrated_loudness(
+            audio.samples
+        )
+
+        normalized = pyln.normalize.loudness(
+            audio.samples,
+            loudness,
+            self.target_lufs,
+        )
+
+        return AudioBuffer(
+            samples=normalized,
+            sample_rate=audio.sample_rate,
+        )

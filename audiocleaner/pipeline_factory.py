@@ -1,5 +1,5 @@
 from audiocleaner.config import ProfileConfig
-from audiocleaner.effects.noop import NoOpEffect
+from audiocleaner.effects.mastering import LoudnessEffect
 from audiocleaner.pipeline import Pipeline
 
 
@@ -14,7 +14,9 @@ def build_pipeline(
         if not effect_config.enabled:
             continue
 
-        # temporaire
-        effects.append(NoOpEffect())
+        if name == "mastering":
+            effects.append(
+                LoudnessEffect()
+            )
 
     return Pipeline(effects)
