@@ -2,8 +2,9 @@ import pyloudnorm as pyln
 
 from audiocleaner.audio import AudioBuffer
 from audiocleaner.effects.base import AudioEffect
+from audiocleaner.effects.registry import register_effect
 
-
+@register_effect("loudness")
 class LoudnessEffect(AudioEffect):
     """
     Normalize audio loudness using EBU R128.

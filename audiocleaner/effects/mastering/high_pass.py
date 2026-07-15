@@ -3,8 +3,10 @@ from scipy.signal import butter, sosfilt
 
 from audiocleaner.audio import AudioBuffer
 from audiocleaner.effects.base import AudioEffect
+from audiocleaner.effects.registry import register_effect
 
 
+@register_effect("high_pass")
 class HighPassFilterEffect(AudioEffect):
     """
     Remove low frequencies below a cutoff frequency.

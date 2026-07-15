@@ -2,11 +2,14 @@ name: child_story
 
 effects:
 
-  mastering:
+  high_pass:
     enabled: true
 
-  mouth_clicks:
-    enabled: false
+  loudness:
+    enabled: true
+
+  mouth_clicks_noop:
+    enabled: true
 
   noise_reduction:
     enabled: false
