@@ -21,3 +21,8 @@ effects:
   loudness:
     enabled: true
     target_lufs: -18
+
+ambience:
+  enabled: true
+  theme: forest
+  volume_db: -20

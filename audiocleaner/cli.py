@@ -47,6 +47,7 @@ def clean(
     save_audio(
         cleaned,
         output,
+        ambience=config.ambience,
     )
 
     typer.echo(
