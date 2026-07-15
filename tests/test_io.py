@@ -13,7 +13,7 @@ def test_save_and_load_audio(tmp_path: Path):
         sample_rate=48000,
     )
 
-    file = tmp_path / "test.wav"
+    file = tmp_path / "test.mp3"
 
     save_audio(
         original,

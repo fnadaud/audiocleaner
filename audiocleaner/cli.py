@@ -41,7 +41,7 @@ def clean(
     cleaned = pipeline.run(audio)
 
     output = file.with_name(
-        f"{file.stem}_cleaned.wav"
+        f"{file.stem}_cleaned.mp3"
     )
 
     save_audio(

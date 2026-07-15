@@ -21,6 +21,7 @@ dependencies = [
     "deepfilternet>=0.5",
     "torch==2.2.2",
     "torchaudio==2.2.2",
+    "pydub>=0.25.1",
 ]
 
 [project.scripts]
