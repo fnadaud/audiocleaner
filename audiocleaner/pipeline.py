@@ -1,4 +1,5 @@
 import logging
+
 from audiocleaner.audio import AudioBuffer
 from audiocleaner.effects.base import AudioEffect
 

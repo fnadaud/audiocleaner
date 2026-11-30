@@ -56,8 +56,11 @@ class BasicMouthClicks(AudioEffect):
     ):
 
         derivative = np.abs(
-            np.diff(samples)
+            np.diff(samples, axis=0)
         )
+
+        if derivative.ndim == 2:
+            derivative = derivative.max(axis=1)
 
         peaks, properties = find_peaks(
             derivative,

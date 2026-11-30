@@ -1,11 +1,11 @@
-from pathlib import Path
 import tempfile
+from pathlib import Path
 
 import soundfile as sf
 from pydub import AudioSegment
 
-from audiocleaner.audio import AudioBuffer
 from audiocleaner.ambience import apply_ambience
+from audiocleaner.audio import AudioBuffer
 
 
 def load_audio(path: Path) -> AudioBuffer:
@@ -29,8 +29,6 @@ def save_audio(
     """
     Save an AudioBuffer as an MP3 file.
     """
-    print("Ambience:", ambience)
-
     with tempfile.NamedTemporaryFile(
         suffix=".wav"
     ) as tmp:

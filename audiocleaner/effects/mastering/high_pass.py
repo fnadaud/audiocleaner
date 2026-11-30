@@ -41,6 +41,7 @@ class HighPassFilterEffect(AudioEffect):
         filtered = sosfilt(
             sos,
             audio.samples,
+            axis=0,
         )
 
         return AudioBuffer(

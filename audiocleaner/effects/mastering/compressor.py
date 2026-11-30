@@ -42,6 +42,7 @@ class CompressorEffect(AudioEffect):
             uniform_filter1d(
                 samples ** 2,
                 size=window,
+                axis=0,
             )
             +
             1e-10

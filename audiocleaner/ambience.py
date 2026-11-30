@@ -2,7 +2,20 @@ from pathlib import Path
 
 from pydub import AudioSegment
 
-ASSETS_DIR = Path("assets/ambiences")
+from audiocleaner.profiles import PROJECT_DIR
+
+ASSETS_DIR = PROJECT_DIR / "assets" / "ambiences"
+
+
+def ambience_path(theme: str) -> Path:
+    path = ASSETS_DIR / f"{theme}.mp3"
+
+    if not path.exists():
+        available = ", ".join(sorted(p.stem for p in ASSETS_DIR.glob("*.mp3")))
+        raise FileNotFoundError(f"Unknown ambience '{theme}' (available: {available})")
+
+    return path
+
 
 def apply_ambience(
     voice: AudioSegment,
@@ -10,16 +23,7 @@ def apply_ambience(
     volume_db: float = -22,
 ) -> AudioSegment:
 
-    ambience_path = ASSETS_DIR / f"{theme}.mp3"
-
-    if not ambience_path.exists():
-        raise FileNotFoundError(
-            f"Unknown ambience '{theme}'"
-        )
-
-    ambience = AudioSegment.from_mp3(
-        ambience_path
-    )
+    ambience = AudioSegment.from_mp3(ambience_path(theme))
 
     while len(ambience) < len(voice):
         ambience += ambience

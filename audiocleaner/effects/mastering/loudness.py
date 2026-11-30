@@ -4,6 +4,7 @@ from audiocleaner.audio import AudioBuffer
 from audiocleaner.effects.base import AudioEffect
 from audiocleaner.effects.registry import register_effect
 
+
 @register_effect("loudness")
 class LoudnessEffect(AudioEffect):
     """
@@ -28,6 +29,9 @@ class LoudnessEffect(AudioEffect):
         loudness = meter.integrated_loudness(
             audio.samples
         )
+
+        if loudness == float("-inf"):  # silence: no gain can reach the target
+            return audio
 
         normalized = pyln.normalize.loudness(
             audio.samples,

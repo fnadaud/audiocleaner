@@ -1,8 +1,8 @@
 import numpy as np
 
 from audiocleaner.audio import AudioBuffer
-from audiocleaner.pipeline import Pipeline
 from audiocleaner.effects.base import AudioEffect
+from audiocleaner.pipeline import Pipeline
 
 
 class DummyEffect(AudioEffect):

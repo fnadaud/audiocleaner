@@ -1,5 +1,5 @@
-from audiocleaner.pipeline import Pipeline
 from audiocleaner.effects.registry import create_effect
+from audiocleaner.pipeline import Pipeline
 
 
 def build_pipeline(config) -> Pipeline:

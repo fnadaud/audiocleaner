@@ -10,5 +10,7 @@ __pycache__/
 output/
 tmp/
 
+data/
+
 *.wav
 *.mp3

@@ -1,10 +1,10 @@
 # Audiocleaner
 
-Audiocleaner est un outil en ligne de commande qui traite des fichiers bruts `.wav` pour générer des fichiers `.mp3` finalisés. Il applique automatiquement une chaîne de traitement audio (réduction de bruit, compression, normalisation LUFS) configurée via des profils YAML pour simuler un rendu studio.
+Audiocleaner est un outil en ligne de commande qui traite des fichiers bruts `.wav` pour générer des fichiers `.mp3` finalisés. Il applique automatiquement une chaîne de traitement audio (filtre passe-haut, compression, normalisation LUFS) configurée via des profils YAML pour simuler un rendu studio.
 
 ## Fonctionnalités
 
-* **Traitement automatisé :** Application de filtres passe-haut, réduction de bruit, suppression des clics de bouche et compression.
+* **Traitement automatisé :** Application de filtres passe-haut, suppression des clics de bouche et compression.
 * **Normalisation LUFS :** Ajustement du volume cible (ex. : -18 LUFS) pour un rendu constant.
 * **Générateur d'ambiance :** Intégration d'un fond sonore (ex. : forêt, pluie) derrière la piste principale.
 * **Conversion :** Prend un fichier `.wav` en entrée et exporte un `.mp3`.
@@ -14,14 +14,29 @@ Audiocleaner est un outil en ligne de commande qui traite des fichiers bruts `.w
 
 L'outil s'exécute via [uv](https://github.com/astral-sh/uv).
 
-Pour lancer le traitement sur un fichier audio, exécutez la commande suivante à la racine du projet :
+Pour traiter un fichier audio :
 
 ```bash
 uv run audiocleaner clean test.wav
-
 ```
 
-Le programme analysera le fichier `test.wav`, appliquera le traitement configuré, et générera le fichier `.mp3` final.
+Le programme applique le profil `child_story` et crée `test_cleaned.mp3` à côté du fichier d'origine.
+
+Options utiles :
+
+```bash
+# Plusieurs fichiers d'un coup, sortie dans un dossier
+uv run audiocleaner clean data/input/*.wav -o data/output
+
+# Choisir un profil par son nom, ou par le chemin d'un fichier YAML
+uv run audiocleaner clean test.wav -p podcast
+uv run audiocleaner clean test.wav -p mon_profil.yaml
+
+# Lister les profils disponibles
+uv run audiocleaner profiles
+```
+
+Les effets sont appliqués dans l'ordre où ils apparaissent dans le profil. Les fichiers mono et stéréo sont acceptés, à n'importe quelle fréquence d'échantillonnage.
 
 ## Configuration
 
@@ -34,9 +49,6 @@ effects:
   high_pass:
     enabled: true
     cutoff_hz: 80
-
-  noise_reduction:
-    enabled: true
 
   mouth_clicks:
     enabled: false
@@ -63,7 +75,6 @@ ambience:
 | Module | Description |
 | --- | --- |
 | **high_pass** | Coupe les fréquences sous le seuil défini (en Hz) pour éliminer les grondements ou bruits de manipulation. |
-| **noise_reduction** | Atténue le souffle et les bruits de fond constants. |
 | **mouth_clicks** | Détecte et supprime les bruits de bouche indésirables. |
 | **compressor** | Réduit la plage dynamique de la piste en fonction du seuil et du ratio définis. |
 | **loudness** | Normalise le fichier de sortie selon une cible LUFS (Loudness Units relative to Full Scale) spécifique. |

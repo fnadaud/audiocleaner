@@ -3,6 +3,7 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, ConfigDict
 
+
 class AmbienceConfig(BaseModel):
     enabled: bool = False
     theme: str = "forest"

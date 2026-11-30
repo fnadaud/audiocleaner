@@ -2,9 +2,8 @@ from collections.abc import Callable
 from importlib import import_module
 from pkgutil import walk_packages
 
-from audiocleaner.effects.base import AudioEffect
 import audiocleaner.effects
-
+from audiocleaner.effects.base import AudioEffect
 
 _EFFECTS: dict[str, Callable[[], AudioEffect]] = {}
 
@@ -57,9 +56,10 @@ def create_effect(
 
     if name not in _EFFECTS:
         raise ValueError(
-            f"Unknown effect: {name}"
+            f"Unknown effect: {name} (available: {', '.join(sorted(_EFFECTS))})"
         )
 
-    params = params or {}
-
-    return _EFFECTS[name](**params)
+    try:
+        return _EFFECTS[name](**(params or {}))
+    except TypeError as error:  # unknown option in the profile, e.g. a typo
+        raise ValueError(f"Invalid options for effect '{name}': {error}") from error

@@ -6,9 +6,6 @@ effects:
     enabled: true
     cutoff_hz: 80
 
-  noise_reduction:
-    enabled: true
-
   mouth_clicks:
     enabled: false
 
