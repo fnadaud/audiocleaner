@@ -5,7 +5,8 @@ from audiocleaner.effects.base import AudioEffect
 from audiocleaner.effects.registry import register_effect
 
 
-@register_effect("loudness")
+@register_effect("leveler")  # early in the chain: same input level whatever the mic
+@register_effect("loudness")  # at the end: final target for the platform
 class LoudnessEffect(AudioEffect):
     """
     Normalize audio loudness using EBU R128.

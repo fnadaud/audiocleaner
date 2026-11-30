@@ -3,7 +3,6 @@ from pathlib import Path
 
 import typer
 
-from audiocleaner.ambience import ambience_path
 from audiocleaner.config import load_profile
 from audiocleaner.io import load_audio, save_audio
 from audiocleaner.logging_config import setup_logging
@@ -47,8 +46,6 @@ def clean(
     try:
         config = load_profile(resolve_profile(profile))
         pipeline = build_pipeline(config)
-        if config.ambience.enabled:
-            ambience_path(config.ambience.theme)  # fail before the slow processing
     except (FileNotFoundError, ValueError) as error:
         raise typer.BadParameter(str(error), param_hint="--profile") from error
 
@@ -59,7 +56,7 @@ def clean(
         output = (output_dir or file.parent) / f"{file.stem}_cleaned.mp3"
 
         cleaned = pipeline.run(load_audio(file))
-        save_audio(cleaned, output, ambience=config.ambience)
+        save_audio(cleaned, output)
 
         typer.echo(f"Created {output}")
 

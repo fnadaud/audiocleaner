@@ -1,20 +1,39 @@
 name: voice_over
 
+# Effects run in this order.
 effects:
 
   high_pass:
-    enabled: true
     cutoff_hz: 90
+
+  noise_reduction:
+    strength: 0.85
+
+  leveler:
+    target_lufs: -23
 
   mouth_clicks:
     enabled: false
 
+  eq:
+    mud_db: -4
+    presence_db: 3
+    air_db: 2.5
+
   compressor:
-    enabled: true
-    threshold_db: -24
+    threshold_db: -26
     ratio: 4
-    makeup_db: 3
+    makeup_db: 4
+
+  de_esser:
+    threshold_db: -32
+
+  expander:
+    threshold_db: -45
+    ratio: 2
 
   loudness:
-    enabled: true
     target_lufs: -14
+
+  limiter:
+    threshold_db: -1.5

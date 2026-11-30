@@ -5,7 +5,13 @@ from audiocleaner.audio import AudioBuffer
 from audiocleaner.effects.registry import create_effect
 
 
-@pytest.mark.parametrize("name", ["high_pass", "compressor", "mouth_clicks"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "high_pass", "noise_reduction", "eq", "compressor",
+        "mouth_clicks", "de_esser", "expander", "limiter",
+    ],
+)
 def test_stereo_channel_matches_mono_processing(name):
     rng = np.random.default_rng(0)
     left = rng.uniform(-0.5, 0.5, 48000).astype(np.float32)

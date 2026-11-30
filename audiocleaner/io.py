@@ -4,7 +4,6 @@ from pathlib import Path
 import soundfile as sf
 from pydub import AudioSegment
 
-from audiocleaner.ambience import apply_ambience
 from audiocleaner.audio import AudioBuffer
 
 
@@ -24,7 +23,6 @@ def load_audio(path: Path) -> AudioBuffer:
 def save_audio(
     audio: AudioBuffer,
     path: Path,
-    ambience=None,
 ) -> None:
     """
     Save an AudioBuffer as an MP3 file.
@@ -40,16 +38,7 @@ def save_audio(
             subtype="PCM_24",
         )
 
-        voice = AudioSegment.from_wav(tmp.name)
-
-        if ambience is not None and ambience.enabled:
-            voice = apply_ambience(
-                voice,
-                theme=ambience.theme,
-                volume_db=ambience.volume_db,
-            )
-
-        voice.export(
+        AudioSegment.from_wav(tmp.name).export(
             path,
             format="mp3",
             bitrate="192k",

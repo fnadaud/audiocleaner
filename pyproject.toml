@@ -19,6 +19,8 @@ dependencies = [
     "soundfile>=0.12",
     "pyloudnorm>=0.1",
     "pydub>=0.25.1",
+    "pedalboard>=0.9.26",
+    "noisereduce>=3.0.3",
 ]
 
 [project.scripts]

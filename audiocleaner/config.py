@@ -4,11 +4,6 @@ import yaml
 from pydantic import BaseModel, ConfigDict
 
 
-class AmbienceConfig(BaseModel):
-    enabled: bool = False
-    theme: str = "forest"
-    volume_db: float = -22.0
-
 class EffectConfig(BaseModel):
     enabled: bool = True
 
@@ -20,7 +15,11 @@ class EffectConfig(BaseModel):
 class ProfileConfig(BaseModel):
     name: str
     effects: dict[str, EffectConfig]
-    ambience: AmbienceConfig = AmbienceConfig()
+
+    # Reject unknown top-level keys, e.g. the old "ambience:" section (now an effect)
+    model_config = ConfigDict(
+        extra="forbid"
+    )
 
 
 def load_profile(path: Path) -> ProfileConfig:

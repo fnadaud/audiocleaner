@@ -1,20 +1,39 @@
 name: podcast
 
+# Effects run in this order.
 effects:
 
   high_pass:
-    enabled: true
     cutoff_hz: 80
+
+  noise_reduction:
+    strength: 0.8
+
+  leveler:
+    target_lufs: -23
 
   mouth_clicks:
     enabled: false
 
+  eq:
+    mud_db: -3
+    presence_db: 2.5
+    air_db: 2
+
   compressor:
-    enabled: true
-    threshold_db: -18
-    ratio: 2.5
-    makeup_db: 2
+    threshold_db: -24
+    ratio: 3
+    makeup_db: 3
+
+  de_esser:
+    threshold_db: -30
+
+  expander:
+    threshold_db: -45
+    ratio: 2
 
   loudness:
-    enabled: true
     target_lufs: -16
+
+  limiter:
+    threshold_db: -1.5
